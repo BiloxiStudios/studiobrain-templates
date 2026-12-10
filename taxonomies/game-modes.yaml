@@ -1,0 +1,518 @@
+# StudioBrain game mode taxonomy v1 (SBAI-15488).
+#
+# Pure data. The controlled vocabulary for the game_mode entity's `family`
+# and `mode` fields (schemas/game_mode.json, pack uefn-game-design), so
+# pickers, filters and the UEFN MCP project brief share one list.
+#
+# The mode list was checked on 2026-12-10 against the live UEFN Discover
+# most-played ranking and the live Roblox top games; each example game mode in
+# templates/Packs/uefn-game-design/examples/ names what it resembles in
+# `inspired_by`. Every mode term carries its `family`.
+#
+# `content_hash` covers the canonical form of the axes block (see
+# taxonomies/README.md). No embeddings artifact ships for this taxonomy yet:
+# it is used for field values, not for on-device image tagging. Bump
+# `revision` minor when terms are added, major when a term id changes or goes.
+id: studiobrain.game-modes
+kind: taxonomy
+display: Game Modes
+description: Families and modes of playable game loops, popular on UEFN, Roblox and similar platforms.
+  Used by the game_mode entity (family, mode) for pickers and filters.
+revision: 1.0.0
+content_hash: sha256:2735ba13cb50627031c290723243019c61126d42ef27fc1ca786cf62730b32bc
+axes:
+  family:
+    display: Family
+    description: Broad kind of game a mode belongs to.
+    hypothesis_template: a screenshot of {}.
+    terms:
+    - id: competitive_shooter
+      display: Competitive shooter
+      prompt: a competitive shooter game
+    - id: build_and_practice
+      display: Fortnite build and practice
+      prompt: a Fortnite building and practice map
+    - id: movement
+      display: Movement
+      prompt: a movement and platforming game
+    - id: tycoon_and_simulator
+      display: Tycoon and simulator
+      prompt: a tycoon or simulator game
+    - id: collect_and_raid
+      display: Collect and raid
+      prompt: a collect, defend and raid game between bases
+    - id: survival_and_coop
+      display: Survival and co-op
+      prompt: a co-op survival game against enemies
+    - id: social_and_party
+      display: Social and party
+      prompt: a social party game with friends
+    - id: roleplay_and_world
+      display: Roleplay and world
+      prompt: a roleplay or open world game
+    - id: puzzle_and_horror
+      display: Puzzle and horror
+      prompt: a puzzle or horror game
+    - id: sports_and_physics
+      display: Sports and physics
+      prompt: a sports or physics game
+    - id: creative_and_brand
+      display: Creative and brand
+      prompt: a creative sandbox or brand showcase island
+  mode:
+    display: Mode
+    description: The playable loop. Each term names its family.
+    hypothesis_template: a screenshot of {}.
+    terms:
+    - id: battle_royale
+      display: Battle Royale
+      prompt: a battle royale with a shrinking storm circle
+      family: competitive_shooter
+    - id: reload_battle_royale
+      display: Respawn Battle Royale
+      prompt: a fast battle royale where teammates respawn while one is alive
+      family: competitive_shooter
+    - id: team_deathmatch
+      display: Team Deathmatch
+      prompt: a team deathmatch shooter between two teams
+      family: competitive_shooter
+    - id: free_for_all
+      display: Free For All
+      prompt: a free for all deathmatch where everyone fights everyone
+      family: competitive_shooter
+    - id: gun_game
+      display: Gun Game
+      prompt: a gun game where every elimination gives you the next weapon
+      family: competitive_shooter
+    - id: one_in_the_chamber
+      display: One In The Chamber
+      prompt: a shooter where each player has one bullet and limited lives
+      family: competitive_shooter
+    - id: search_and_destroy
+      display: Search And Destroy
+      prompt: a round based shooter where attackers plant a bomb and defenders stop them
+      family: competitive_shooter
+    - id: capture_the_flag
+      display: Capture The Flag
+      prompt: a capture the flag match between two teams
+      family: competitive_shooter
+    - id: domination
+      display: Domination
+      prompt: a team shooter where teams hold three capture points
+      family: competitive_shooter
+    - id: king_of_the_hill
+      display: King Of The Hill
+      prompt: a shooter where players fight to stand on one moving hill
+      family: competitive_shooter
+    - id: payload_escort
+      display: Payload Escort
+      prompt: a team shooter where attackers push a cart along a track
+      family: competitive_shooter
+    - id: hero_shooter
+      display: Hero Shooter
+      prompt: a team hero shooter where each player picks a hero with abilities
+      family: competitive_shooter
+    - id: extraction_shooter
+      display: Extraction Shooter
+      prompt: an extraction shooter where players loot and escape before time ends
+      family: competitive_shooter
+    - id: arena_duels
+      display: Arena Duels
+      prompt: a round based one versus one arena duel shooter
+      family: competitive_shooter
+    - id: box_fights
+      display: Box Fights
+      prompt: a box fight where players fight inside a small built box
+      family: build_and_practice
+    - id: zone_wars
+      display: Zone Wars
+      prompt: zone wars, a late game storm simulation with building
+      family: build_and_practice
+    - id: build_fights_1v1
+      display: 1v1 Build Fights
+      prompt: a one versus one build fight arena
+      family: build_and_practice
+    - id: red_vs_blue
+      display: Red Vs Blue
+      prompt: red versus blue, a large team fight with building
+      family: build_and_practice
+    - id: the_pit
+      display: The Pit
+      prompt: the pit, a free for all build fight in a sunken arena
+      family: build_and_practice
+    - id: edit_course
+      display: Edit Course
+      prompt: an edit course for practising fast building edits
+      family: build_and_practice
+    - id: aim_trainer
+      display: Aim Trainer
+      prompt: an aim trainer with targets to shoot
+      family: build_and_practice
+    - id: piece_control
+      display: Piece Control
+      prompt: piece control practice where players take over each other's builds
+      family: build_and_practice
+    - id: warm_up_island
+      display: Warm Up Island
+      prompt: a warm up island with free building, bots and practice areas
+      family: build_and_practice
+    - id: scrims
+      display: Scrims
+      prompt: a scrim lobby for organised competitive practice matches
+      family: build_and_practice
+    - id: obby
+      display: Obby
+      prompt: an obstacle course with jumps and hazards
+      family: movement
+    - id: difficulty_chart
+      display: Difficulty Chart Obby
+      prompt: a difficulty chart obby where stages get harder by colour tier
+      family: movement
+    - id: deathrun
+      display: Deathrun
+      prompt: a deathrun where runners dodge traps set off by another player
+      family: movement
+    - id: parkour
+      display: Parkour Map
+      prompt: a parkour map with wall runs and mantles
+      family: movement
+    - id: vertical_climb
+      display: Vertical Climb
+      prompt: a vertical climb game where the only way is up
+      family: movement
+    - id: dropper
+      display: Dropper
+      prompt: a dropper where players fall down a shaft and avoid obstacles
+      family: movement
+    - id: speedrun
+      display: Speedrun Course
+      prompt: a speedrun course with a timer and leaderboard
+      family: movement
+    - id: surf_and_bhop
+      display: Surf And Bhop
+      prompt: a surf map where players slide along angled ramps at speed
+      family: movement
+    - id: racing
+      display: Racing
+      prompt: a lap race with cars on a track
+      family: movement
+    - id: rocket_racing_track
+      display: Rocket Racing Track
+      prompt: an arcade racing track with boosts, drifting and flying
+      family: movement
+    - id: kart_racing
+      display: Kart Racing
+      prompt: a kart racing game with item boxes
+      family: movement
+    - id: open_world_driving
+      display: Open World Driving
+      prompt: an open world driving map with cars to explore and stunts
+      family: movement
+    - id: tycoon
+      display: Tycoon
+      prompt: a tycoon where players buy droppers and build a base that earns money
+      family: tycoon_and_simulator
+    - id: factory_tycoon
+      display: Factory Tycoon
+      prompt: a factory tycoon with conveyors and production chains
+      family: tycoon_and_simulator
+    - id: clicker_simulator
+      display: Clicker Simulator
+      prompt: a clicker simulator where clicking earns points to spend on multipliers
+      family: tycoon_and_simulator
+    - id: pet_collecting_simulator
+      display: Pet Collecting Simulator
+      prompt: a pet collecting simulator with eggs, rarities and pets that help you farm
+      family: tycoon_and_simulator
+    - id: training_simulator
+      display: Training Simulator
+      prompt: a training simulator where players lift weights to grow stronger
+      family: tycoon_and_simulator
+    - id: grow_garden
+      display: Grow A Garden
+      prompt: an idle garden game where players plant seeds, grow crops and sell them
+      family: tycoon_and_simulator
+    - id: mining_simulator
+      display: Mining Simulator
+      prompt: a mining simulator where players dig blocks for ore and sell it
+      family: tycoon_and_simulator
+    - id: fishing
+      display: Fishing Game
+      prompt: a fishing game where players cast, reel in and collect rare fish
+      family: tycoon_and_simulator
+    - id: restaurant_management
+      display: Restaurant Management
+      prompt: a restaurant management game where players cook and serve customers
+      family: tycoon_and_simulator
+    - id: incremental
+      display: Incremental Game
+      prompt: an incremental idle game with layered upgrades and prestige
+      family: tycoon_and_simulator
+    - id: launch_distance
+      display: Launch And Climb Simulator
+      prompt: a simulator where players launch, throw or fly as far or high as possible and upgrade
+      family: tycoon_and_simulator
+    - id: rng_roller
+      display: RNG Roller
+      prompt: an RNG game where players roll for auras or titles of different rarity
+      family: tycoon_and_simulator
+    - id: job_simulator
+      display: Job Simulator
+      prompt: a job simulator where players do a job such as patrol, delivery or shop work
+      family: tycoon_and_simulator
+    - id: steal_base_raid
+      display: Collect And Steal
+      prompt: a game where players collect characters that earn money and steal them from other bases
+      family: collect_and_raid
+    - id: bed_wars
+      display: Bed Wars
+      prompt: bed wars, teams protect a bed on a sky island while destroying other beds
+      family: collect_and_raid
+    - id: sky_islands_battle
+      display: Sky Islands Battle
+      prompt: a sky islands battle where each player starts on a floating island
+      family: collect_and_raid
+    - id: lucky_block_battle
+      display: Lucky Block Battle
+      prompt: a lucky block battle where breaking blocks gives random items
+      family: collect_and_raid
+    - id: hoard_and_protect
+      display: Hoard And Protect
+      prompt: a team game about collecting resources into a vault and defending it
+      family: collect_and_raid
+    - id: wave_survival
+      display: Wave Survival
+      prompt: a wave survival game where players hold out against waves of enemies
+      family: survival_and_coop
+    - id: zombies
+      display: Zombies
+      prompt: a zombie survival mode with doors to open and a mystery weapon box
+      family: survival_and_coop
+    - id: tower_defence
+      display: Tower Defence
+      prompt: a tower defence game where players place units along an enemy path
+      family: survival_and_coop
+    - id: unit_gacha_tower_defence
+      display: Unit Collection Tower Defence
+      prompt: a tower defence game where towers are collectible characters summoned at random
+      family: survival_and_coop
+    - id: boss_rush
+      display: Boss Rush
+      prompt: a boss rush where a team fights one boss after another
+      family: survival_and_coop
+    - id: dungeon_crawler
+      display: Dungeon Crawler
+      prompt: a dungeon crawler with rooms, enemies and loot
+      family: survival_and_coop
+    - id: roguelike_run
+      display: Roguelike Run
+      prompt: a roguelike run with random rooms and upgrades lost on death
+      family: survival_and_coop
+    - id: survival_crafting
+      display: Survival Crafting
+      prompt: a survival crafting game with gathering, building and hunger
+      family: survival_and_coop
+    - id: night_survival
+      display: Night Survival
+      prompt: a co-op night survival game in a forest with a monster that hunts at night
+      family: survival_and_coop
+    - id: raid_boss
+      display: Raid
+      prompt: a co-op raid against a large boss with mechanics
+      family: survival_and_coop
+    - id: extraction_coop
+      display: Co-op Extraction
+      prompt: a co-op extraction run against AI enemies
+      family: survival_and_coop
+    - id: journey_survival
+      display: Journey Survival
+      prompt: a survival journey where a team travels a long road or river and scavenges along the way
+      family: survival_and_coop
+    - id: party_minigames
+      display: Party Minigames
+      prompt: a party game with quick random minigames between rounds
+      family: social_and_party
+    - id: pillars
+      display: Pillars
+      prompt: a last standing game on tall pillars where players get random items over time
+      family: social_and_party
+    - id: prop_hunt
+      display: Prop Hunt
+      prompt: prop hunt where hiders disguise as props and seekers hunt them
+      family: social_and_party
+    - id: hide_and_seek
+      display: Hide And Seek
+      prompt: hide and seek with one seeker and many hiders
+      family: social_and_party
+    - id: infection
+      display: Infection
+      prompt: an infection game where caught players join the hunters
+      family: social_and_party
+    - id: tag
+      display: Tag
+      prompt: a tag game where one player is it and passes it on by touching others
+      family: social_and_party
+    - id: murder_mystery
+      display: Murder Mystery
+      prompt: murder mystery with a hidden murderer, a sheriff and innocents
+      family: social_and_party
+    - id: team_murder
+      display: Murderers Vs Sheriffs
+      prompt: a team game of murderers against sheriffs
+      family: social_and_party
+    - id: social_deduction
+      display: Social Deduction
+      prompt: a social deduction game where imposters sabotage and the crew votes
+      family: social_and_party
+    - id: floor_is_lava
+      display: Floor Is Lava
+      prompt: floor is lava, players climb as lava rises
+      family: social_and_party
+    - id: elimination_rounds
+      display: Elimination Rounds
+      prompt: a knockout game where the slowest or last player is eliminated each round
+      family: social_and_party
+    - id: trivia
+      display: Trivia Show
+      prompt: a trivia quiz show with answer platforms
+      family: social_and_party
+    - id: chase_escape
+      display: Chase Escape
+      prompt: a chase game where players escape fast AI chasers on open maps
+      family: social_and_party
+    - id: life_roleplay
+      display: Life Roleplay Town
+      prompt: a life roleplay town with houses, cars and jobs
+      family: roleplay_and_world
+    - id: school_and_job_roleplay
+      display: School And Job Roleplay
+      prompt: a school or workplace roleplay with classes and roles
+      family: roleplay_and_world
+    - id: pet_raising_and_trading
+      display: Pet Raising And Trading
+      prompt: a game about raising pets from eggs, caring for them and trading
+      family: roleplay_and_world
+    - id: open_world_rpg
+      display: Open World RPG
+      prompt: an open world RPG with quests, levels and bosses
+      family: roleplay_and_world
+    - id: story_adventure
+      display: Story Adventure
+      prompt: a story adventure with chapters, characters and puzzles
+      family: roleplay_and_world
+    - id: social_hub
+      display: Social Hub
+      prompt: a social hangout hub with activities and minigames
+      family: roleplay_and_world
+    - id: fashion_show
+      display: Fashion Show
+      prompt: a fashion show where players dress to a theme and vote
+      family: roleplay_and_world
+    - id: dance_and_rhythm
+      display: Dance And Rhythm
+      prompt: a rhythm game where players hit notes in time to music
+      family: roleplay_and_world
+    - id: concert_event
+      display: Concert Or Event Space
+      prompt: a live concert or event space with a show and crowd
+      family: roleplay_and_world
+    - id: avatar_creator
+      display: Avatar Creator
+      prompt: an avatar creator where players try on items and save outfits
+      family: roleplay_and_world
+    - id: escape_room
+      display: Escape Room
+      prompt: an escape room with clues, locks and codes
+      family: puzzle_and_horror
+    - id: puzzle_chambers
+      display: Puzzle Chambers
+      prompt: physics and logic puzzle chambers
+      family: puzzle_and_horror
+    - id: detective_mystery
+      display: Detective Mystery
+      prompt: a detective mystery where players interview suspects and find the culprit
+      family: puzzle_and_horror
+    - id: stealth
+      display: Stealth Heist
+      prompt: a stealth heist avoiding guards and cameras
+      family: puzzle_and_horror
+    - id: horror_chase
+      display: Horror Chase
+      prompt: a horror game where a monster chases players through a dark building
+      family: puzzle_and_horror
+    - id: horror_story_chapters
+      display: Horror Story Chapters
+      prompt: a chapter based horror story with scripted scares
+      family: puzzle_and_horror
+    - id: asymmetric_horror
+      display: Asymmetric Horror
+      prompt: an asymmetric horror game where one player is the killer and the rest are survivors
+      family: puzzle_and_horror
+    - id: maze
+      display: Maze
+      prompt: a maze to find the exit
+      family: puzzle_and_horror
+    - id: hack_and_escape
+      display: Hack And Escape
+      prompt: a game where survivors hack computers and escape a facility from one hunter
+      family: puzzle_and_horror
+    - id: vehicle_football
+      display: Vehicle Football
+      prompt: football played with cars and a giant ball
+      family: sports_and_physics
+    - id: ball_sports
+      display: Football (Soccer)
+      prompt: a football or soccer match between two teams
+      family: sports_and_physics
+    - id: volleyball
+      display: Volleyball
+      prompt: a volleyball match with bumps, sets and spikes
+      family: sports_and_physics
+    - id: basketball
+      display: Basketball
+      prompt: a basketball game with shooting, dribbling and dunks
+      family: sports_and_physics
+    - id: golf
+      display: Mini Golf
+      prompt: a mini golf course with obstacles
+      family: sports_and_physics
+    - id: fighting_arena
+      display: Fighting Arena
+      prompt: a melee fighting arena with combos
+      family: sports_and_physics
+    - id: battlegrounds_brawler
+      display: Battlegrounds Brawler
+      prompt: an anime battlegrounds brawler with characters and combo abilities
+      family: sports_and_physics
+    - id: sumo_knockback
+      display: Sumo Knockback
+      prompt: a knockback arena where players push others off the edge
+      family: sports_and_physics
+    - id: ragdoll_physics
+      display: Ragdoll Physics Playground
+      prompt: a ragdoll physics playground with launches and falls
+      family: sports_and_physics
+    - id: demolition_derby
+      display: Demolition Derby
+      prompt: a demolition derby where cars smash each other
+      family: sports_and_physics
+    - id: sandbox_building
+      display: Sandbox Building
+      prompt: a sandbox where players build freely and share creations
+      family: creative_and_brand
+    - id: brick_building_island
+      display: Brick Building Island
+      prompt: a brick building island with toy brick pieces
+      family: creative_and_brand
+    - id: art_gallery
+      display: Art And Showcase Gallery
+      prompt: an art gallery or showcase island to walk through
+      family: creative_and_brand
+    - id: brand_experience
+      display: Brand Experience
+      prompt: a branded island with activities for a company or product
+      family: creative_and_brand
+    - id: tutorial_island
+      display: Tutorial Island
+      prompt: a tutorial island that teaches a skill step by step
+      family: creative_and_brand

@@ -21,7 +21,7 @@ or installed (see [Adding a new entity type](#adding-a-new-entity-type)).
 | File | Validates | Used by |
 |---|---|---|
 | `_base.json` | Shared YAML frontmatter fields required by every entity | `scripts/validate.py` (pack CI). Runtime entity writes use the schema derived in studiobrain-core, not a plugin. |
-| `<entity_type>.json` | YAML frontmatter for a single entity type (character, location, item, faction, brand, district, job, quest, event, campaign, assembly, dialogue, timeline, universe, style_bible, biome) | `scripts/validate.py` (pack CI), loaded as `schemas/<entity_type>.json`. Runtime writes use core derivation; see "Adding a new entity type". |
+| `<entity_type>.json` | YAML frontmatter for a single entity type (character, location, item, faction, brand, district, job, quest, event, campaign, assembly, dialogue, timeline, universe, style_bible, biome, game_mode) | `scripts/validate.py` (pack CI), loaded as `schemas/<entity_type>.json`. Runtime writes use core derivation; see "Adding a new entity type". |
 | `_compat.json` | Shared compat metadata object (semver core version requirements) | Referenced by every asset-level schema below |
 | `layout.json` | `templates/Layouts/*.layout.json` — UI layout files, including optional browse `views` | frontend entity editor |
 | `template.json` | `*_TEMPLATE.md` frontmatter metadata: `entity_type` (any slug), `template_category` (entity, document, map, rule, skill), `ui_icon`, `ui_color`, `field_config`, `views` (SBAI-15043) | `scripts/validate.py`; a user-defined type validates with no layout and no per-type schema |
@@ -505,6 +505,7 @@ are only for a type this repo ships.
 | `universe.json` | Universe document schema |
 | `style_bible.json` | Style bible document schema |
 | `biome.json` | Biome entity schema |
+| `game_mode.json` | Game mode entity schema (uefn-game-design pack, SBAI-15488). Caps `players_max` at 100 for UEFN and 700 for Roblox |
 | `layout.json` | UI layout contract (templates/Layouts/*.layout.json) |
 | `pack.json` | Template pack contract (templates/Packs/<id>/pack.json) |
 | `plugin.json` | RETIRED Python manifest contract (SBAI-12438). Historical only; not the plugin SDK. |

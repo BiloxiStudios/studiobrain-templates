@@ -20,6 +20,7 @@ This directory contains the generation and validation rules shipped with a start
 | [ITEM_RULES.md](ITEM_RULES.md) | Item stats, rarity, abnormalities | Item Builder, Balance |
 | [ITEM_WORKFLOW.md](ITEM_WORKFLOW.md) | Item status state machine (12 stages) | Item Builder, QA |
 | [DIALOGUE_RULES.md](DIALOGUE_RULES.md) | Conversation flow, personality expression | Dialogue System, Voice AI |
+| [GAME_MODE_RULES.md](GAME_MODE_RULES.md) | Game mode completeness: loop, win condition, platform player limits, economy, UEFN build needs | uefn-game-design pack, UEFN MCP project brief |
 | [QUEST_RULES.md](QUEST_RULES.md) | Quest structure, rewards, progression | Quest Designer, Story Builder |
 | [QUEST_WORKFLOW.md](QUEST_WORKFLOW.md) | Quest status state machine (12 stages) | Quest Designer, QA |
 | [IMAGE_GENERATION_RULES.md](IMAGE_GENERATION_RULES.md) | Visual style, prompts, consistency | ComfyUI, DALL-E, Stable Diffusion |

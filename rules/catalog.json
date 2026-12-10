@@ -294,6 +294,16 @@
         "standard"
       ]
     },
+    "GAME_MODE_RULES": {
+      "name": "Game Mode Rules",
+      "description": "Standard rules and system prompt for the Game Mode type from the UEFN game design pack. Installing it makes it that type's default.",
+      "tags": [
+        "game_mode",
+        "standard",
+        "uefn",
+        "game-dev"
+      ]
+    },
     "GENERATION_RULES": {
       "name": "Generation Rules",
       "description": "Standard rules and system prompt for the Generation type. Installing it makes it that type's default.",
