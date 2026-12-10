@@ -59,6 +59,7 @@ const SCHEMA_FILES = Object.freeze({
   universe: "universe.json",
   style_bible: "style_bible.json",
   biome: "biome.json",
+  game_mode: "game_mode.json",
 });
 
 /**

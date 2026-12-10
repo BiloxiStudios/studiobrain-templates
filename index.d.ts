@@ -26,7 +26,8 @@ export type SchemaName =
   | "timeline"
   | "universe"
   | "style_bible"
-  | "biome";
+  | "biome"
+  | "game_mode";
 
 export interface JsonSchema {
   $schema?: string;

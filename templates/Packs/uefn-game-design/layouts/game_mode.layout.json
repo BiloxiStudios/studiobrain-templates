@@ -1,0 +1,641 @@
+{
+  "entity_type": "game_mode",
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "identity",
+      "title": "Identity",
+      "icon": "Gamepad2",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "id",
+          "label": "Game Mode ID",
+          "ui_component": "read-only",
+          "auto_generate_from": "name",
+          "help": "Auto-generated: lowercase, spaces replaced with underscores"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "ui_component": "text",
+          "required": true,
+          "placeholder": "Island Royale"
+        },
+        {
+          "key": "family",
+          "label": "Family",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "competitive_shooter",
+              "label": "Competitive shooter"
+            },
+            {
+              "value": "build_and_practice",
+              "label": "Build and practice"
+            },
+            {
+              "value": "movement",
+              "label": "Movement"
+            },
+            {
+              "value": "tycoon_and_simulator",
+              "label": "Tycoon and simulator"
+            },
+            {
+              "value": "collect_and_raid",
+              "label": "Collect and raid"
+            },
+            {
+              "value": "survival_and_coop",
+              "label": "Survival and coop"
+            },
+            {
+              "value": "social_and_party",
+              "label": "Social and party"
+            },
+            {
+              "value": "roleplay_and_world",
+              "label": "Roleplay and world"
+            },
+            {
+              "value": "puzzle_and_horror",
+              "label": "Puzzle and horror"
+            },
+            {
+              "value": "sports_and_physics",
+              "label": "Sports and physics"
+            },
+            {
+              "value": "creative_and_brand",
+              "label": "Creative and brand"
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "ui_component": "text",
+          "help": "A mode id from taxonomies/game-modes.yaml, or your own slug"
+        },
+        {
+          "key": "tagline",
+          "label": "Tagline",
+          "ui_component": "text",
+          "column_span": 2
+        },
+        {
+          "key": "platforms",
+          "label": "Platforms",
+          "ui_component": "multi-select",
+          "options": [
+            {
+              "value": "uefn",
+              "label": "Uefn"
+            },
+            {
+              "value": "roblox",
+              "label": "Roblox"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "is_primary",
+          "label": "Primary game mode",
+          "ui_component": "toggle",
+          "help": "The one game mode a project brief reads first"
+        },
+        {
+          "key": "inspired_by",
+          "label": "Inspired by",
+          "ui_component": "tag-input",
+          "column_span": 2,
+          "help": "Games or islands this resembles, with platform"
+        }
+      ]
+    },
+    {
+      "id": "players_session",
+      "title": "Players and session",
+      "icon": "Users",
+      "columns": 3,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "players_min",
+          "label": "Min players",
+          "ui_component": "number",
+          "required": true
+        },
+        {
+          "key": "players_max",
+          "label": "Max players",
+          "ui_component": "number",
+          "required": true,
+          "help": "UEFN max 100, Roblox max 700"
+        },
+        {
+          "key": "team_structure",
+          "label": "Teams",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "solo",
+              "label": "Solo"
+            },
+            {
+              "value": "duos",
+              "label": "Duos"
+            },
+            {
+              "value": "squads",
+              "label": "Squads"
+            },
+            {
+              "value": "two_teams",
+              "label": "Two teams"
+            },
+            {
+              "value": "many_teams",
+              "label": "Many teams"
+            },
+            {
+              "value": "free_for_all",
+              "label": "Free for all"
+            },
+            {
+              "value": "co_op",
+              "label": "Co op"
+            },
+            {
+              "value": "one_versus_many",
+              "label": "One versus many"
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "team_count",
+          "label": "Team count",
+          "ui_component": "number"
+        },
+        {
+          "key": "join_in_progress",
+          "label": "Join in progress",
+          "ui_component": "toggle"
+        },
+        {
+          "key": "session_minutes",
+          "label": "Session minutes",
+          "ui_component": "number"
+        },
+        {
+          "key": "round_count",
+          "label": "Rounds",
+          "ui_component": "number",
+          "help": "Empty for endless or persistent play"
+        },
+        {
+          "key": "round_minutes",
+          "label": "Round minutes",
+          "ui_component": "number"
+        },
+        {
+          "key": "respawn",
+          "label": "Respawn",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "timed",
+              "label": "Timed"
+            },
+            {
+              "value": "instant",
+              "label": "Instant"
+            },
+            {
+              "value": "limited_lives",
+              "label": "Limited lives"
+            }
+          ]
+        },
+        {
+          "key": "end_of_round",
+          "label": "End of round",
+          "ui_component": "textarea",
+          "column_span": 3
+        }
+      ]
+    },
+    {
+      "id": "core_loop",
+      "title": "Core loop",
+      "icon": "Repeat",
+      "columns": 1,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "core_loop",
+          "label": "Loop steps",
+          "ui_component": "object-array",
+          "required": true,
+          "help": "At least three steps, in order",
+          "sub_fields": [
+            {
+              "key": "action",
+              "label": "Player does",
+              "ui_component": "text"
+            },
+            {
+              "key": "reward",
+              "label": "Player gets",
+              "ui_component": "text"
+            }
+          ]
+        },
+        {
+          "key": "objective",
+          "label": "Objective",
+          "ui_component": "textarea"
+        },
+        {
+          "key": "win_condition",
+          "label": "Win condition",
+          "ui_component": "textarea",
+          "required": true
+        },
+        {
+          "key": "lose_condition",
+          "label": "Lose condition",
+          "ui_component": "textarea"
+        },
+        {
+          "key": "fail_states",
+          "label": "Fail states",
+          "ui_component": "tag-input"
+        }
+      ]
+    },
+    {
+      "id": "mechanics",
+      "title": "Mechanics",
+      "icon": "Settings",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "mechanics",
+          "label": "Mechanics",
+          "ui_component": "tag-input",
+          "column_span": 2
+        },
+        {
+          "key": "building",
+          "label": "Building",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "on",
+              "label": "On"
+            },
+            {
+              "value": "limited",
+              "label": "Limited"
+            }
+          ]
+        },
+        {
+          "key": "combat",
+          "label": "Combat",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "ranged",
+              "label": "Ranged"
+            },
+            {
+              "value": "melee",
+              "label": "Melee"
+            },
+            {
+              "value": "abilities",
+              "label": "Abilities"
+            },
+            {
+              "value": "mixed",
+              "label": "Mixed"
+            }
+          ]
+        },
+        {
+          "key": "movement",
+          "label": "Movement",
+          "ui_component": "tag-input"
+        },
+        {
+          "key": "camera",
+          "label": "Camera",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "third_person",
+              "label": "Third person"
+            },
+            {
+              "value": "first_person",
+              "label": "First person"
+            },
+            {
+              "value": "top_down",
+              "label": "Top down"
+            },
+            {
+              "value": "side",
+              "label": "Side"
+            },
+            {
+              "value": "fixed",
+              "label": "Fixed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression_economy",
+      "title": "Progression and economy",
+      "icon": "TrendingUp",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "in_session_progression",
+          "label": "In-session progression",
+          "ui_component": "textarea"
+        },
+        {
+          "key": "persistent_progression",
+          "label": "Persistent progression",
+          "ui_component": "textarea"
+        },
+        {
+          "key": "currencies",
+          "label": "Currencies",
+          "ui_component": "tag-input"
+        },
+        {
+          "key": "unlocks",
+          "label": "Unlocks",
+          "ui_component": "tag-input"
+        },
+        {
+          "key": "leaderboard",
+          "label": "Leaderboard",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "session",
+              "label": "Session"
+            },
+            {
+              "value": "persistent",
+              "label": "Persistent"
+            }
+          ]
+        },
+        {
+          "key": "paid_offers",
+          "label": "Paid offers",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "cosmetic",
+              "label": "Cosmetic"
+            },
+            {
+              "value": "convenience",
+              "label": "Convenience"
+            },
+            {
+              "value": "content",
+              "label": "Content"
+            }
+          ]
+        },
+        {
+          "key": "earn_sources",
+          "label": "Earn sources",
+          "ui_component": "tag-input"
+        },
+        {
+          "key": "spend_sinks",
+          "label": "Spend sinks",
+          "ui_component": "tag-input"
+        }
+      ]
+    },
+    {
+      "id": "build_needs",
+      "title": "Build needs (UEFN)",
+      "icon": "Wrench",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "uefn_devices",
+          "label": "Creative devices",
+          "ui_component": "tag-input",
+          "column_span": 2
+        },
+        {
+          "key": "verse_systems",
+          "label": "Verse systems",
+          "ui_component": "tag-input",
+          "column_span": 2
+        },
+        {
+          "key": "scene_graph",
+          "label": "Uses Scene Graph",
+          "ui_component": "toggle"
+        },
+        {
+          "key": "map_scale",
+          "label": "Map scale",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "arena",
+              "label": "Arena"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "open_world",
+              "label": "Open world"
+            }
+          ]
+        },
+        {
+          "key": "memory_notes",
+          "label": "Memory notes",
+          "ui_component": "textarea",
+          "column_span": 2
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "title": "Audience",
+      "icon": "Heart",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "audience",
+          "label": "Audience",
+          "ui_component": "text"
+        },
+        {
+          "key": "difficulty",
+          "label": "Difficulty",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "casual",
+              "label": "Casual"
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate"
+            },
+            {
+              "value": "hard",
+              "label": "Hard"
+            },
+            {
+              "value": "expert",
+              "label": "Expert"
+            }
+          ]
+        },
+        {
+          "key": "session_goal",
+          "label": "Session goal",
+          "ui_component": "select",
+          "options": [
+            {
+              "value": "quick",
+              "label": "Quick"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "long",
+              "label": "Long"
+            }
+          ]
+        },
+        {
+          "key": "retention_hooks",
+          "label": "Retention hooks",
+          "ui_component": "tag-input"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Links",
+      "icon": "Link",
+      "columns": 2,
+      "collapsed_default": false,
+      "fields": [
+        {
+          "key": "characters",
+          "label": "Characters",
+          "ui_component": "entity-multiselect",
+          "entity_type": "character"
+        },
+        {
+          "key": "locations",
+          "label": "Locations",
+          "ui_component": "entity-multiselect",
+          "entity_type": "location"
+        },
+        {
+          "key": "items",
+          "label": "Items",
+          "ui_component": "entity-multiselect",
+          "entity_type": "item"
+        },
+        {
+          "key": "style_bible",
+          "label": "Style bible",
+          "ui_component": "entity-selector",
+          "entity_type": "style_bible"
+        },
+        {
+          "key": "gdd",
+          "label": "Game design document",
+          "ui_component": "entity-selector",
+          "entity_type": "game_design_document"
+        }
+      ]
+    }
+  ],
+  "views": {
+    "roles": {
+      "title": "name",
+      "subtitle": "tagline",
+      "badges": [
+        "family",
+        "team_structure",
+        "session_goal"
+      ],
+      "card_fields": [
+        "players_min",
+        "players_max",
+        "session_minutes"
+      ]
+    }
+  }
+}

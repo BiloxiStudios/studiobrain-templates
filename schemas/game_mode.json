@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studiobrain.biloxistudios.com/schemas/game_mode.json",
+  "title": "StudioBrain Game Mode Entity Schema",
+  "description": "JSON Schema for the GAME_MODE entity YAML frontmatter (uefn-game-design pack, SBAI-15488). A game mode is one playable loop: who plays, how a session runs, what the player does each minute, how they win, and what a UEFN build needs. A project may hold several game modes; is_primary marks the one that feeds a project brief.",
+  "allOf": [
+    {
+      "$ref": "./_base.json"
+    },
+    {
+      "if": {
+        "required": ["platforms"],
+        "properties": {"platforms": {"contains": {"const": "uefn"}}}
+      },
+      "then": {
+        "properties": {"players_max": {"maximum": 100}},
+        "description": "A UEFN island holds at most 100 players."
+      }
+    },
+    {
+      "if": {
+        "required": ["platforms"],
+        "properties": {"platforms": {"contains": {"const": "roblox"}}}
+      },
+      "then": {
+        "properties": {"players_max": {"maximum": 700}},
+        "description": "A Roblox server holds at most 700 players."
+      }
+    }
+  ],
+  "$defs": {
+    "textList": {
+      "type": ["array", "null"],
+      "items": {"type": "string"}
+    },
+    "idList": {
+      "type": ["array", "null"],
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$"},
+      "description": "Ids of other entities in the same project."
+    },
+    "family": {
+      "enum": [
+        "competitive_shooter",
+        "build_and_practice",
+        "movement",
+        "tycoon_and_simulator",
+        "collect_and_raid",
+        "survival_and_coop",
+        "social_and_party",
+        "roleplay_and_world",
+        "puzzle_and_horror",
+        "sports_and_physics",
+        "creative_and_brand"
+      ]
+    },
+    "loopStep": {
+      "type": "object",
+      "required": ["action", "reward"],
+      "properties": {
+        "action": {"type": "string", "minLength": 1, "description": "What the player does."},
+        "reward": {"type": "string", "minLength": 1, "description": "What they get for it."}
+      },
+      "additionalProperties": true
+    }
+  },
+  "properties": {
+    "entity_type": {"const": "game_mode"},
+    "name": {"type": "string", "description": "Game mode display name."},
+    "family": {"$ref": "#/$defs/family", "description": "Family from taxonomies/game-modes.yaml (axis family)."},
+    "mode": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]*$",
+      "description": "Mode term id from taxonomies/game-modes.yaml (axis mode), e.g. battle_royale."
+    },
+    "tagline": {"type": ["string", "null"], "description": "One line a player would read on the island card."},
+    "inspired_by": {
+      "$ref": "#/$defs/textList",
+      "description": "Free text: published games or islands this mode resembles, with their platform. A reference, not a licence to copy names, art or levels."
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["uefn", "roblox", "other"]}
+    },
+    "is_primary": {"type": ["boolean", "null"], "description": "True for the one game mode a project brief reads first."},
+
+    "players_min": {"type": "integer", "minimum": 1},
+    "players_max": {"type": "integer", "minimum": 1},
+    "team_structure": {
+      "enum": ["solo", "duos", "squads", "two_teams", "many_teams", "free_for_all", "co_op", "one_versus_many"]
+    },
+    "team_count": {"type": ["integer", "null"], "minimum": 1},
+    "join_in_progress": {"type": ["boolean", "null"]},
+
+    "session_minutes": {"type": ["number", "null"], "minimum": 0, "description": "Typical length of one session in minutes."},
+    "round_count": {"type": ["integer", "null"], "minimum": 1, "description": "Rounds per session; null for endless or persistent play."},
+    "round_minutes": {"type": ["number", "null"], "minimum": 0},
+    "respawn": {"enum": ["none", "timed", "instant", "limited_lives"]},
+    "end_of_round": {"type": ["string", "null"], "description": "What happens when a round ends."},
+
+    "core_loop": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"$ref": "#/$defs/loopStep"},
+      "description": "Ordered steps of the play loop."
+    },
+    "objective": {"type": ["string", "null"]},
+    "win_condition": {"type": "string", "minLength": 1},
+    "lose_condition": {"type": ["string", "null"]},
+    "fail_states": {"$ref": "#/$defs/textList"},
+
+    "mechanics": {"$ref": "#/$defs/textList"},
+    "building": {"enum": ["off", "on", "limited"]},
+    "combat": {"enum": ["none", "ranged", "melee", "abilities", "mixed"]},
+    "movement": {"$ref": "#/$defs/textList"},
+    "camera": {"enum": ["third_person", "first_person", "top_down", "side", "fixed"]},
+
+    "in_session_progression": {"type": ["string", "null"]},
+    "persistent_progression": {"type": ["string", "null"]},
+    "currencies": {"$ref": "#/$defs/textList"},
+    "unlocks": {"$ref": "#/$defs/textList"},
+    "leaderboard": {"enum": ["none", "session", "persistent"]},
+
+    "earn_sources": {"$ref": "#/$defs/textList"},
+    "spend_sinks": {"$ref": "#/$defs/textList"},
+    "paid_offers": {"enum": ["none", "cosmetic", "convenience", "content"]},
+
+    "uefn_devices": {"$ref": "#/$defs/textList", "description": "Creative devices the build needs."},
+    "verse_systems": {"$ref": "#/$defs/textList", "description": "Verse code the build needs beyond devices."},
+    "scene_graph": {"type": ["boolean", "null"], "description": "True when the build relies on Scene Graph entities and components."},
+    "map_scale": {"enum": ["arena", "small", "medium", "large", "open_world"]},
+    "memory_notes": {"type": ["string", "null"], "description": "What drives the island memory budget."},
+
+    "audience": {"type": ["string", "null"]},
+    "difficulty": {"enum": ["casual", "moderate", "hard", "expert"]},
+    "session_goal": {"enum": ["quick", "medium", "long"]},
+    "retention_hooks": {"$ref": "#/$defs/textList"},
+
+    "characters": {"$ref": "#/$defs/idList"},
+    "locations": {"$ref": "#/$defs/idList"},
+    "items": {"$ref": "#/$defs/idList"},
+    "style_bible": {"type": ["string", "null"], "description": "Style bible id."},
+    "gdd": {"type": ["string", "null"], "description": "Game design document id."}
+  },
+  "required": [
+    "id",
+    "entity_type",
+    "template_version",
+    "template_category",
+    "created_date",
+    "last_updated",
+    "name",
+    "family",
+    "platforms",
+    "players_min",
+    "players_max",
+    "team_structure",
+    "core_loop",
+    "win_condition"
+  ],
+  "additionalProperties": true
+}
