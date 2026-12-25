@@ -75,6 +75,9 @@ model_metadata:
   # gateway-chat-models.2026-11-20.json): the request parameters list
   # `tools`, and `response_format` where structured-output is claimed.
   # https://developers.cloudflare.com/ai/models/anthropic/claude-fable-5.2/
+  claude-fable-5-2:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
   claude-fable-5.2:
     capabilities: [structured-output, tools]
     context_tokens: 1000000

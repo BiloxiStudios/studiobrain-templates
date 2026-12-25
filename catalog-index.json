@@ -1,6 +1,6 @@
 {
   "index_schema_version": 1,
-  "generated_at": "2026-12-25T08:00:24Z",
+  "generated_at": "2026-12-25T08:01:39Z",
   "entries": [
     {
       "id": "character-bio",
@@ -893,6 +893,13 @@
           ],
           "context_tokens": 1000000,
           "max_output_tokens": 128000
+        },
+        "claude-fable-5-2": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
         },
         "claude-fable-5.2": {
           "capabilities": [
