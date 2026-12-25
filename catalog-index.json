@@ -1,6 +1,6 @@
 {
   "index_schema_version": 1,
-  "generated_at": "2026-12-25T07:45:31Z",
+  "generated_at": "2026-12-25T08:00:24Z",
   "entries": [
     {
       "id": "character-bio",
@@ -900,6 +900,102 @@
             "tools"
           ],
           "context_tokens": 1000000
+        },
+        "claude-opus-5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4-8": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4.8": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4-7": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4.7": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4-6": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4.6": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-opus-4-5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "claude-opus-4.5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "claude-sonnet-5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-sonnet-4-6": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "claude-sonnet-4.6": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "claude-haiku-5-5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-haiku-5.5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "claude-haiku-4-5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "claude-haiku-4.5": {
+          "capabilities": [
+            "tools"
+          ],
+          "context_tokens": 200000
         }
       }
     },
