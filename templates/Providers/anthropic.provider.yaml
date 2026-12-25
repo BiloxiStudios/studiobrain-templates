@@ -68,3 +68,86 @@ model_metadata:
     verified_for: [fusion, import, entity-generation]
     context_tokens: 1000000
     max_output_tokens: 128000
+  # SBAI-15554: hosted chat models that had no entry here were treated as
+  # text-only, so the Assistant sent them no tool list. Each entry below is
+  # what the model's Cloudflare AI model page states (pages read 2026-11-20
+  # for the price book, cloud worker/scripts/price-book-seed-inputs/
+  # gateway-chat-models.2026-11-20.json): the request parameters list
+  # `tools`, and `response_format` where structured-output is claimed.
+  # https://developers.cloudflare.com/ai/models/anthropic/claude-fable-5.2/
+  claude-fable-5-2:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  claude-fable-5.2:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # SBAI-15554: older Claude models users can still pick. Their Cloudflare
+  # pages list no `tools` parameter (Anthropic Messages format), so the tools
+  # capability is taken from Anthropic's own docs (read 2026-12-25), which
+  # give a tool-use system prompt size for each of these models:
+  # https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+  # Context window is the Cloudflare page figure (read 2026-11-20). Each model
+  # is listed under both id forms, as above. Not listed: Claude Sonnet 4.5
+  # (retired on the Claude API).
+  claude-opus-5:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4-8:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4.8:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4-7:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4.7:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4-6:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4.6:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-opus-4-5:
+    capabilities: [tools]
+    context_tokens: 200000
+  claude-opus-4.5:
+    capabilities: [tools]
+    context_tokens: 200000
+  claude-sonnet-5:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-sonnet-4-6:
+    capabilities: [tools]
+    context_tokens: 200000
+  claude-sonnet-4.6:
+    capabilities: [tools]
+    context_tokens: 200000
+  claude-haiku-5-5:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-haiku-5.5:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-haiku-4-5:
+    capabilities: [tools]
+    context_tokens: 200000
+  claude-haiku-4.5:
+    capabilities: [tools]
+    context_tokens: 200000
+  # Claude Fable 5 and 5.1: neither site states tool use per model. Confirmed
+  # by a live call on 2026-12-25 (browser test, SBAI-15554): POST
+  # /api/llm/chat/completions with one function tool returned finish_reason
+  # tool_calls and a well-formed call for claude-fable-5, claude-fable-5-1 and
+  # claude-fable-5.1. Context window is the Cloudflare page figure.
+  claude-fable-5:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-fable-5-1:
+    capabilities: [tools]
+    context_tokens: 1000000
+  claude-fable-5.1:
+    capabilities: [tools]
+    context_tokens: 1000000
