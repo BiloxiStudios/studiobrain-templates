@@ -1,6 +1,6 @@
 {
   "index_schema_version": 1,
-  "generated_at": "2026-12-10T23:26:02Z",
+  "generated_at": "2026-12-25T07:45:31Z",
   "entries": [
     {
       "id": "character-bio",
@@ -893,6 +893,13 @@
           ],
           "context_tokens": 1000000,
           "max_output_tokens": 128000
+        },
+        "claude-fable-5.2": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
         }
       }
     },
@@ -1168,6 +1175,76 @@
             "tools"
           ],
           "context_tokens": 1048576
+        },
+        "gemini-2.5-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gemini-2.5-flash-lite": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gemini-3-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gemini-3.1-flash-lite": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gemini-3.1-pro": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gemini-3.5-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1048576
+        },
+        "gemini-3.5-flash-lite": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1048576
+        },
+        "gemini-3.6-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1048576
+        },
+        "gemini-3.7-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1048576
+        },
+        "gemini-3.8-flash": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1048576
         }
       }
     },
@@ -1211,6 +1288,41 @@
             "fusion",
             "import",
             "entity-generation"
+          ],
+          "context_tokens": 500000
+        },
+        "grok-4.20-0309-non-reasoning": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 2000000
+        },
+        "grok-4.20-0309-reasoning": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 2000000
+        },
+        "grok-4.3": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "grok-4.5": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 500000
+        },
+        "grok-4.6": {
+          "capabilities": [
+            "structured-output",
+            "tools"
           ],
           "context_tokens": 500000
         }
@@ -2345,6 +2457,146 @@
           "capabilities": [
             "text-to-speech"
           ]
+        },
+        "gpt-4.1": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1047576
+        },
+        "gpt-4.1-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1047576
+        },
+        "gpt-4.1-nano": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gpt-4o": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-4o-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5-nano": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5.1": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5.4": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gpt-5.4-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5.4-nano": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 128000
+        },
+        "gpt-5.5": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1000000
+        },
+        "gpt-6-astra": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1050000
+        },
+        "gpt-6-luna": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1050000
+        },
+        "gpt-6-sol": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1050000
+        },
+        "gpt-6.1-sol": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1050000
+        },
+        "gpt-6.1-terra": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 1050000
+        },
+        "o3": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "o3-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 200000
+        },
+        "o4-mini": {
+          "capabilities": [
+            "structured-output",
+            "tools"
+          ],
+          "context_tokens": 200000
         }
       }
     },

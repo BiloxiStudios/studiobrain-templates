@@ -68,3 +68,13 @@ model_metadata:
     verified_for: [fusion, import, entity-generation]
     context_tokens: 1000000
     max_output_tokens: 128000
+  # SBAI-15554: hosted chat models that had no entry here were treated as
+  # text-only, so the Assistant sent them no tool list. Each entry below is
+  # what the model's Cloudflare AI model page states (pages read 2026-11-20
+  # for the price book, cloud worker/scripts/price-book-seed-inputs/
+  # gateway-chat-models.2026-11-20.json): the request parameters list
+  # `tools`, and `response_format` where structured-output is claimed.
+  # https://developers.cloudflare.com/ai/models/anthropic/claude-fable-5.2/
+  claude-fable-5.2:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000

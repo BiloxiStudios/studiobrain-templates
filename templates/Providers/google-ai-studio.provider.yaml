@@ -63,3 +63,49 @@ model_metadata:
   gemini-4-hydrogen:
     capabilities: [structured-output, tools]
     context_tokens: 1048576
+  # SBAI-15554: hosted chat models that had no entry here were treated as
+  # text-only, so the Assistant sent them no tool list. Each entry below is
+  # what the model's Cloudflare AI model page states (pages read 2026-11-20
+  # for the price book, cloud worker/scripts/price-book-seed-inputs/
+  # gateway-chat-models.2026-11-20.json): Chat Completions parameters list
+  # `tools`, and `response_format` where structured-output is claimed.
+  # https://developers.cloudflare.com/ai/models/google/gemini-2.5-flash/
+  gemini-2.5-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/google/gemini-2.5-flash-lite/
+  gemini-2.5-flash-lite:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/google/gemini-3-flash/
+  gemini-3-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.1-flash-lite/
+  gemini-3.1-flash-lite:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.1-pro/
+  gemini-3.1-pro:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.5-flash/
+  gemini-3.5-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.5-flash-lite/
+  gemini-3.5-flash-lite:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.6-flash/
+  gemini-3.6-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.7-flash/
+  gemini-3.7-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576
+  # https://developers.cloudflare.com/ai/models/google/gemini-3.8-flash/
+  gemini-3.8-flash:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576

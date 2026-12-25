@@ -41,3 +41,29 @@ model_metadata:
     capabilities: [structured-output, tools, image-input]
     verified_for: [fusion, import, entity-generation]
     context_tokens: 500000
+  # SBAI-15554: hosted chat models that had no entry here were treated as
+  # text-only, so the Assistant sent them no tool list. Each entry below is
+  # what the model's Cloudflare AI model page states (pages read 2026-11-20
+  # for the price book, cloud worker/scripts/price-book-seed-inputs/
+  # gateway-chat-models.2026-11-20.json): Chat Completions parameters list
+  # `tools`, and `response_format` where structured-output is claimed.
+  # https://developers.cloudflare.com/ai/models/xai/grok-4.20-0309-non-reasoning/
+  grok-4.20-0309-non-reasoning:
+    capabilities: [structured-output, tools]
+    context_tokens: 2000000
+  # https://developers.cloudflare.com/ai/models/xai/grok-4.20-0309-reasoning/
+  grok-4.20-0309-reasoning:
+    capabilities: [structured-output, tools]
+    context_tokens: 2000000
+  # https://developers.cloudflare.com/ai/models/xai/grok-4.3/
+  grok-4.3:
+    capabilities: [structured-output, tools]
+    context_tokens: 1000000
+  # https://developers.cloudflare.com/ai/models/xai/grok-4.5/
+  grok-4.5:
+    capabilities: [structured-output, tools]
+    context_tokens: 500000
+  # https://developers.cloudflare.com/ai/models/xai/grok-4.6/
+  grok-4.6:
+    capabilities: [structured-output, tools]
+    context_tokens: 500000
