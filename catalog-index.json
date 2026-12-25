@@ -1,6 +1,6 @@
 {
   "index_schema_version": 1,
-  "generated_at": "2026-12-25T08:01:58Z",
+  "generated_at": "2026-12-25T08:05:47Z",
   "entries": [
     {
       "id": "character-bio",
@@ -910,114 +910,133 @@
         },
         "claude-opus-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4-8": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4.8": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4-7": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4.7": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4-6": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4.6": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-opus-4-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-opus-4.5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-sonnet-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-sonnet-4-6": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-sonnet-4.6": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-haiku-5-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-haiku-5.5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-haiku-4-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-haiku-4.5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 200000
         },
         "claude-fable-5": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-fable-5-1": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
         },
         "claude-fable-5.1": {
           "capabilities": [
+            "structured-output",
             "tools"
           ],
           "context_tokens": 1000000
