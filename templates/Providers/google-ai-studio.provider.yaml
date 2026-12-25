@@ -53,3 +53,13 @@ model_metadata:
     capabilities: [structured-output, tools]
     verified_for: [fusion, import, entity-generation]
     context_tokens: 1048576
+  # https://developers.cloudflare.com/ai/models/google/gemini-4-hydrogen/
+  # Page (read 2026-12-25): "Gemini 4 agent and coding quality at Flash
+  # speed", context window 1,048,576 tokens, Chat Completions parameters list
+  # `tools`, `tool_choice` and `response_format`. No maximum output and no
+  # image or audio input is stated. SBAI-15554: without this entry the
+  # Assistant sent this model no tool list and every tool turn failed with
+  # MALFORMED_FUNCTION_CALL.
+  gemini-4-hydrogen:
+    capabilities: [structured-output, tools]
+    context_tokens: 1048576
